@@ -1,0 +1,616 @@
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px; 
+}
+
+/* --- Main Layout Container --- */
+.container {
+    background-color: #fff;
+    width: 100%;
+    max-width: 900px;
+    position: relative;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; 
+    grid-template-areas: 
+        "graphic content"
+        "graphic charts"
+        "footer footer";
+    column-gap: 20px;
+}
+
+/* --- Grid Area Assigning --- */
+.graphic-section { 
+    grid-area: graphic; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-section { 
+    grid-area: content; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+}
+
+.charts-container { 
+    grid-area: charts; 
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    max-width: 450px;
+}
+
+.footer-citation { 
+    grid-area: footer; 
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: #333;
+    text-align: center;
+}
+
+/* --- Graphic Elements --- */
+.heart-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    display: inline-block; 
+}
+
+.heart-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(2px 4px 6px rgba(245, 0, 135, 0.2)); 
+}
+
+/* --- .heart-fill-overlay --- */
+.heart-fill-overlay {
+    position: absolute;
+    
+    /* --- CHANGE 1: Desktop Border thoda aur patla kiya (1.5px) --- */
+    width: calc(100% - 3px); 
+    height: calc(100% - 3px);
+    
+    top: 1.5px; 
+    left: 1.5px;
+    
+    background-color: transparent; 
+    pointer-events: none;
+    
+    /* ... baki mask image code same ... */
+    -webkit-mask-image: url('heart.png');
+    mask-image: url('heart.png');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    
+    --fill-percent: 0%; 
+
+    clip-path: inset(0 0 2px 0); 
+    -webkit-clip-path: inset(0 0 2px 0);
+
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out; 
+    
+    filter: drop-shadow(0 0 1px rgba(252, 14, 143, 0.8));
+}
+
+.heart-fill-overlay::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--fill-percent); 
+    background-color: #ffffff; 
+    transition: height 0.1s linear;
+    z-index: 1;
+}
+
+.heart-fill-overlay::after {
+    content: "";
+    position: absolute;
+    
+    /* --- POSITION LOGIC (Desktop) --- */
+    /* Humne isse -10px kiya hai. Isse wave "Wavy" dikhegi, flat nahi. */
+    /* 0% par ye dikhega, lekin us waqt hum Container ki opacity 0 kar denge. */
+    bottom: calc(var(--fill-percent) - 10px); 
+    
+    left: 0;
+    width: 200%; 
+    height: 40px; 
+    
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1000 100' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><path d='M0,50 C150,100 350,0 500,50 C650,100 850,0 1000,50 V100 H0 Z' fill='%23ffffff' fill-opacity='1'/></svg>");
+    
+    background-size: 50% 100%;
+    background-repeat: repeat-x;
+    
+    animation: wave-move 3s linear infinite; 
+    transition: bottom 0.1s linear;
+    z-index: 1;
+}
+
+@keyframes wave-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* --- Overlays & Badges --- */
+.impact-badge {
+    position: absolute;
+    bottom: 0px; left: -5px;
+    background-color: #0f5a7a;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.2;
+    padding: 20px 35px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.4s ease-out;
+    z-index: 10;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.impact-badge.visible { opacity: 1; transform: scale(1); }
+
+.mace-overlay {
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -40px); 
+    background-color: transparent;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.1;
+    width: 100%;
+    font-size: 1.7rem; 
+    font-weight: 500;
+    opacity: 0; 
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 0 5px rgba(252, 14, 143, 0.8);
+}
+.mace-overlay .big-text { font-size: 2.5rem; font-weight: 700; display: block; margin-top: 5px; }
+.mace-overlay.visible { opacity: 1; transform: translate(-50%, 0px); }
+
+.mace-overlay-5 {
+    position: absolute;
+    top: 55%; left: 50%;
+    transform: translate(-50%, -40px); 
+    background-color: transparent;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.1;
+    width: 100%;
+    font-size: 1.7rem; 
+    font-weight: 500;
+    opacity: 0; 
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 0 5px rgba(252, 14, 143, 0.8);
+}
+.mace-overlay-5 .big-text { font-size: 2.5rem; font-weight: 600; display: block; margin-top: 5px; color: #fc0e8f; text-shadow: none;}
+.mace-overlay-5.visible { opacity: 1; transform: translate(-50%, 0px); }
+
+.mace-overlay-ldl {
+    position: absolute;
+    top: 57%; left: 50%;
+    transform: translate(-50%, -40px);
+    background-color: transparent; 
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.1;
+    width: 100%;
+    font-size: 1.7rem; 
+    font-weight: 500;
+    opacity: 0; 
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 0 5px rgba(252, 14, 143, 0.8); 
+}
+.mace-overlay-ldl .big-text { font-size: 2.2rem; font-weight: 700; display: block; margin-top: 5px; }
+.mace-overlay-ldl.visible { opacity: 1; transform: translate(-50%, 0px); }
+
+/* --- Content Styling --- */
+.header-badge {
+    background-color: #125e83;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 25px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 15px;
+    align-self: flex-start;
+}
+
+.main-title {
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: #000;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.sub-info p {
+    font-size: 1.2rem;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+/* --- Charts Styling --- */
+.chart-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80px;
+}
+
+.chart-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    white-space: nowrap;
+}
+.ldl-color { color: #d66ba5; }
+.tg-color { color: #c94e9d; } 
+.hdl-color { color: #c14b98; }
+
+.bar-container {
+    position: relative;
+    height: 120px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.bar-tube {
+    width: 14px;
+    height: 100%;
+    border: 2px solid #555;
+    background-color: #fff;
+}
+
+.bar-marker {
+    position: absolute;
+    width: 40px;
+    height: 8px;
+    bottom: 10px; 
+    z-index: 2;
+    cursor: ns-resize; 
+    touch-action: none; 
+}
+.ldl-bg { background-color: #e491c6; }
+.tg-bg  { background-color: #c46826; }
+.hdl-bg { background-color: #4b7a2a; }
+
+.chart-item:hover .bar-marker { transform: scaleX(1.1); }
+
+.chart-value {
+    margin-top: 10px;
+    text-align: center;
+    color: #000;
+}
+.chart-value .bold { display: block; font-size: 1.4rem; font-weight: 700; }
+.chart-value .unit { font-size: 0.9rem; color: #333; }
+
+
+/* --- RESPONSIVE ADJUSTMENTS (MOBILE VIEW) --- */
+@media (max-width: 767px) {
+    html, body {
+        overflow: hidden; 
+        touch-action: none; 
+        height: 100%; 
+        position: fixed; 
+        width: 100%;
+    }
+
+    .heart-fill-overlay {
+        /* --- LOGIC 1: Border Thickness Fix --- */
+        /* Hum width full kar denge aur shadow hata denge taaki border mota na lage */
+        width: 100% !important;
+        height: 100% !important;
+        top: 0 !important;
+        left: 0 !important;
+        
+        /* Shadow hataya: Isse border ekdum crisp aur patla lagega */
+        filter: none !important; 
+
+        /* --- LOGIC 2: Vertical Line Fix + Border Creation --- */
+        /* Hum Left aur Right se 1px kaat rahe hain (inset: Top Right Bottom Left) */
+        /* Isse wo "Pink Vertical Line" bhi cut jayegi aur 1px ka border bhi ban jayega */
+        clip-path: inset(0 1px 0 1px);
+        -webkit-clip-path: inset(0 1px 0 1px);
+    }
+
+    .heart-fill-overlay::after {
+        height: 22px !important; 
+        bottom: calc(var(--fill-percent) - 5px) !important;
+
+        /* Ye purana fix (Horizontal line ke liye) waisa hi rahega */
+        /* Note: Parent side se kaat raha hai, ye top se kaat raha hai. Perfect combo. */
+        clip-path: inset(1px 0 0 0);
+        -webkit-clip-path: inset(1px 0 0 0);
+    }
+
+    .container {
+        padding: 20px;
+        grid-template-columns: 1fr 1fr; 
+        grid-template-areas: 
+            "graphic content"
+            "charts charts"
+            "footer footer";
+        row-gap: 30px;
+    }
+
+    .graphic-section {
+        padding-right: 5px;
+        justify-content: flex-start;
+    }
+    
+    .heart-wrapper {
+        max-width: 100%; 
+    }
+
+    .content-section {
+        padding-left: 10px;
+        align-items: flex-start; 
+        text-align: left;
+    }
+
+    .header-badge {
+        font-size: 0.6rem;
+        padding: 5px 15px;
+        margin-bottom: 10px;
+        text-align: center;
+        line-height: 1.3; 
+    }
+
+    .main-title {
+        font-size: 1.3rem; 
+        margin-bottom: 10px;
+    }
+
+    .sub-info p {
+        font-size: 0.9rem;
+    }
+
+    .charts-container {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 10px;
+    }
+
+    .impact-badge {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+        left: -10px;
+        bottom: -10px;
+    }
+
+    .mace-overlay, .mace-overlay-5 {
+        font-size: 0.9rem;
+        top: 53%;
+    }
+    .mace-overlay-5 .big-text {
+        font-size: 1.1rem;
+    }
+    .mace-overlay .big-text {
+        font-size: 1rem;
+    }
+     .mace-overlay-ldl {
+        font-size: 0.9rem;
+    }
+    .mace-overlay-ldl .big-text {
+        font-size: 1rem;
+    }
+}
+
+/* --- TABLET VIEW --- */
+@media (min-width: 768px) and (max-width: 1024px) {
+    html, body {
+        overflow: hidden;
+        touch-action: none;
+        height: 100%;
+        position: fixed;
+        width: 100%;
+    }
+
+    .heart-fill-overlay {
+        /* --- LOGIC 1: Border Thickness Fix (Like Mobile) --- */
+        /* Hum width full kar rahe hain taaki calculation wala border hate */
+        width: 100% !important;
+        height: 100% !important;
+        top: 0 !important;
+        left: 0 !important;
+        
+        /* Shadow hataya: Isse border ekdum crisp lagega aur bleeding kam hogi */
+        filter: none !important; 
+
+        /* --- LOGIC 2: Vertical Line Fix + Border Creation --- */
+        /* Syntax: inset(Top Right Bottom Left) */
+        /* Top: 0 (Koi issue nahi) */
+        /* Right: 1px (Symmetry ke liye border) */
+        /* Bottom: 0 (White Strip fix - Ye 0 hi rehna chahiye) */
+        /* Left: 1px (Vertical Line fix - Jo aapne manga) */
+        
+        clip-path: inset(0 1px 0 1px) !important;
+        -webkit-clip-path: inset(0 1px 0 1px) !important;
+    }
+    
+    .container {
+        padding: 30px;
+        grid-template-columns: 1fr 1fr; 
+        grid-template-areas: 
+            "graphic content"
+            "charts charts"
+            "footer footer";
+        column-gap: 30px; 
+        row-gap: 40px;
+    }
+
+    .graphic-section {
+        justify-content: center; 
+        padding-right: 0;
+    }
+    
+    .heart-wrapper {
+        max-width: 300px; 
+    }
+
+    .content-section {
+        padding-left: 0;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .header-badge {
+        font-size: 0.85rem;
+        text-align: left; 
+    }
+
+    .main-title {
+        font-size: 2.2rem; 
+        margin-bottom: 15px;
+    }
+
+    .sub-info p {
+        font-size: 1rem;
+    }
+
+    .charts-container {
+        width: 100%;
+        max-width: 600px; 
+        margin: 20px auto 0 auto; 
+        justify-content: space-around;
+    }
+
+    .footer-citation {
+        text-align: center;
+    }
+
+    .mace-overlay, .mace-overlay-5 {
+        top: 57%;
+        font-size: 1.5rem;
+    }
+    .mace-overlay .big-text, .mace-overlay-5 .big-text {
+        font-size: 2rem;
+    }
+     .mace-overlay-ldl {
+        font-size: 1.5rem;
+    }
+    .mace-overlay-ldl .big-text {
+        font-size: 2rem;
+    }
+}
+
+/* --- LARGE SCREENS --- */
+@media (min-width: 1600px) {
+    body {
+        font-size: 16px; 
+    }
+    .container {
+        max-width: 1300px; 
+        padding: 50px;
+        column-gap: 40px;
+    }
+    .heart-wrapper {
+        max-width: 450px; 
+    }
+    .header-badge {
+        font-size: 1rem;
+        padding: 10px 30px;
+        margin-bottom: 20px;
+    }
+    .main-title {
+        font-size: 3.5rem; 
+        margin-bottom: 20px;
+        line-height: 1.1;
+    }
+    .sub-info p {
+        font-size: 1.3rem; 
+        margin-bottom: 8px;
+    }
+    .charts-container {
+        max-width: 650px; 
+        margin-top: 50px;
+    }
+    .chart-item {
+        width: 100px;
+    }
+    .chart-label {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    .bar-container {
+        height: 180px; 
+    }
+    .bar-tube {
+        width: 18px;
+        border-width: 2px;
+    }
+    .bar-marker {
+        width: 55px; 
+        height: 10px;
+        bottom: 10px;
+    }
+    .chart-value {
+        margin-top: 15px;
+    }
+    .chart-value .bold {
+        font-size: 1.8rem;
+    }
+    .chart-value .unit {
+        font-size: 1rem;
+    }
+    .impact-badge {
+        font-size: 1.5rem;
+        padding: 28px 40px;
+        left: -10px;
+        bottom: 5px;
+    }
+    .mace-overlay, .mace-overlay-5 {
+        font-size: 1.8rem; 
+    }
+    .mace-overlay .big-text, .mace-overlay-5 .big-text {
+        font-size: 3rem; 
+        margin-top: 5px;
+    }
+    .mace-overlay-5 {
+        top: 59%;
+    }
+     .mace-overlay-ldl {
+        font-size: 1.8rem;
+    }
+    .mace-overlay-ldl .big-text {
+        font-size: 2.6rem;
+    }
+    .footer-citation {
+        font-size: 1rem;
+        margin-top: 40px;
+    }
+}
